@@ -1,0 +1,207 @@
+/* ==================================== */
+/* 1. GLOBAL STYLES & RESET (Unchanged) */
+/* ==================================== */
+:root {
+    --primary-color: #007bff; /* Blue */
+    --secondary-color: #28a745; /* Green */
+    --text-color: #333;
+    --bg-light: #f4f4f4;
+    --border-color: #ddd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* FIX: Ensure lists do not show bullets */
+ul {
+    list-style: none;
+}
+
+/* ==================================== */
+/* 2. HEADER & NAVIGATION (FIXED) */
+/* ==================================== */
+#main-header {
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* FIX: Use Flexbox to align logo, nav, and actions horizontally */
+#main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Allow space for the cart/login actions if necessary, though they are inside the main nav in the HTML */
+}
+
+#logo a {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    /* Prevent the blue link color showing for the logo text */
+    text-decoration: none; 
+}
+
+/* FIX: Use Flexbox to make the main navigation links go side-by-side */
+#main-nav ul {
+    display: flex;
+    gap: 25px; /* Spacing between navigation links */
+    align-items: center;
+}
+
+#main-nav a {
+    color: var(--text-color); /* Make links dark for better visibility */
+    font-weight: 500;
+    padding: 5px 10px;
+}
+
+#main-nav a:hover {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* FIX: Style for the Cart and Login/Register button */
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Spacing between cart and login button */
+}
+
+/* Additional fix for the Cart item to ensure it's not nested incorrectly */
+.user-actions a[aria-label="Shopping Cart"] {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+/* ==================================== */
+/* 3. BUTTONS (FIXED for better visibility) */
+/* ==================================== */
+.btn {
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s;
+    font-weight: 500;
+    display: inline-block; /* Ensure buttons behave correctly */
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 8px 15px; /* Increased padding */
+}
+
+.btn-primary:hover {
+    background: #0056b3;
+    text-decoration: none;
+}
+
+.btn-secondary {
+    background: var(--secondary-color);
+    color: #fff;
+}
+
+/* Styling the button that was previously a simple link in the HTML structure */
+.user-actions .btn-primary {
+    /* To match the color and style shown in the screenshot */
+    background-color: slateblue; 
+    color: white;
+    font-size: 0.9rem;
+    padding: 5px 10px;
+}
+
+
+/* ==================================== */
+/* 4. MAIN LAYOUT & FORMS (Minor cleanup) */
+/* ==================================== */
+#main-content {
+    padding: 40px 0;
+}
+
+.content-block {
+    margin-bottom: 40px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: #fff;
+}
+
+/* Removed the max-width from forms here, as forms were hidden in the screenshot */
+
+.validation-error {
+    color: red;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 5px;
+}
+
+/* ==================================== */
+/* 5. DASHBOARD LAYOUT (Updated list style) */
+/* ==================================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Ensure the lists are visually separated */
+#orders-list, #wishlist {
+    margin-top: 10px;
+}
+
+#orders-list li, #wishlist li {
+    padding: 8px 0;
+    border-bottom: 1px dotted #ccc;
+    font-size: 0.95rem;
+}
+
+#orders-list li.empty-state, #wishlist li.empty-state {
+    color: #999;
+}
+
+/* ==================================== */
+/* 6. FOOTER (Unchanged) */
+/* ==================================== */
+#main-footer {
+    background: var(--text-color);
+    color: #fff;
+    padding: 20px 0;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+#main-footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
